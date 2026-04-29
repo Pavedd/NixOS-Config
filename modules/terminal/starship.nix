@@ -1,3 +1,5 @@
+{self, ... }: 
+ let theme = self.theme; in
 {
   flake.homeModules.starship = {pkgs, config, lib, ...}: {
     programs.starship = {
@@ -8,6 +10,47 @@
       enableTransience = true;
       settings = {
         palettes = {
+          auto_gen = {
+# Core accents
+            rosewater = theme.base06;
+            flamingo  = theme.base0F;
+            pink      = theme.base0F;
+            mauve     = theme.base0E;
+            red       = theme.base08;
+            maroon    = theme.base08;
+            peach     = theme.base09;
+            yellow    = theme.base0A;
+
+# Semantic colors
+            green     = theme.base0B;
+            teal      = theme.base0C;
+            sky       = theme.base0C;
+            sapphire  = theme.base0C;
+            blue      = theme.base0D;
+            lavender  = theme.base07;
+
+# Text
+            text      = theme.base05;
+            subtext1  = theme.base04;
+            subtext0  = theme.base03;
+
+# Overlays
+            overlay2  = theme.base04;
+            overlay1  = theme.base03;
+            overlay0  = theme.base02;
+
+# Surfaces
+            surface2  = theme.base04;
+            surface1  = theme.base03;
+            surface0  = theme.base02;
+
+# Base layers (IMPORTANT: keep ordering correct)
+            base      = theme.base00;
+            mantle    = theme.base01;
+            crust     = theme.base00;
+
+
+          };
           catppuccin_mocha = {
             rosewater = "#f5e0dc";
             flamingo = "#f2cdcd";
@@ -36,7 +79,7 @@
             mantle = "#181825";
             crust = "#11111b";
           };
-          rose_pine = {
+                 rose_pine = {
             _nc = "#16141f";
             base = "#191724";
             surface = "#1f1d2e";
@@ -57,7 +100,7 @@
             iris2 = "#907aa9";
           };
         };
-        palette = "catppuccin_mocha";
+        palette = "auto_gen";
         format = lib.concatStrings [
           "[╭─](bold overlay0)[◖](bold mauve)[  ](bold bg:mauve fg:base)"
             "[](fg:mauve bg:base)"
