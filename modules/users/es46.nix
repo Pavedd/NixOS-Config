@@ -44,7 +44,7 @@
         self.homeModules.nvim
         self.homeModules.lazygit
         self.homeModules.starship
-        self.homeModules.tmux
+#        self.homeModules.tmux
         self.homeModules.obsidian
         self.homeModules.vscode
 

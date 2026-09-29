@@ -27,6 +27,7 @@
             nixd
             clang-tools
             pyright
+            markdown-oxide
         ];
 
         extraWrapperArgs = [

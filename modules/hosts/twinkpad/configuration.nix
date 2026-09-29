@@ -14,6 +14,7 @@
       self.nixosModules.amd
       self.nixosModules.nginx
       self.nixosModules.appimage
+      self.nixosModules.tmux
       inputs.stylix.nixosModules.stylix
       inputs.milk-grub-theme.nixosModule
     ];

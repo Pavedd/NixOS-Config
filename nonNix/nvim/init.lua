@@ -78,6 +78,23 @@ vim.keymap.set("n", "<leader>j", "<cmd>lprev<CR>zz")
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 vim.keymap.set("n", "<leader>xq", "<cmd>!chmod +x %<CR>", { silent = true })
 
+
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldenable = true
+vim.opt.foldlevel = 99
+
+vim.opt.foldcolumn = "1"
+
+vim.opt.foldtext = "v:lua.MyFoldText()"
+
+function MyFoldText()
+  local line = vim.fn.getline(vim.v.foldstart)
+  local lines = vim.v.foldend - vim.v.foldstart + 1
+
+  return line .. "   " .. lines .. " lines"
+end
+
 --getting the config module (lazy & other addons)
 require("config")
 
