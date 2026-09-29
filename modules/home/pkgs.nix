@@ -24,7 +24,7 @@
       librewolf
       ungoogled-chromium
       pywalfox-native
-      # unstable.yt-dlp
+      unstable.yt-dlp
       ytermusic
 
       # Email & File sharing

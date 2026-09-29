@@ -1,27 +1,20 @@
 {
-  flake.homeModules.tmux = {lib, pkgs, ... }:  
-    let 
-      source = "/etc/nixos/nonNix/tmux";
-    target = "$HOME/.config/tmux";
-    in{ 
+  flake.nixosModules.tmux = {self, lib, pkgs, ... }:  
 
-#this makes a symlink to .config so tmux can see the conf
-      home.activation.createTmuxSymlink = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        [ -L "${target}" ] || ln -s "${source}" "${target}"
-        '';
-
-
-
-
-    programs.tmux = {
-      enable = true;
-      extraConfig = "
-        source-file ~/.config/tmux/options.conf
-        source-file ~/.config/tmux/keybinds.conf
-        source-file ~/.config/tmux/style.conf
-        source-file ~/.config/tmux/plugins.conf     
-        ";
+    let
+      my-tmux = self.wrapWithArgs {
+        package = pkgs.tmux;
+        args = [
+          "-f"
+          "/etc/nixos/nonNix/tmux"
+        ];
+      };
+    in
+    {
+      environment.systemPackages = [
+        my-tmux
+      ];
     };
-  };
-}
 
+  
+}
