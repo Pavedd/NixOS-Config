@@ -4,7 +4,7 @@
     programs.kitty = {
       enable = true;
       settings = {
-        TERM = "xterm-256color";
+        # TERM = "xterm-256color";
         cursor_trail = 1;
         cursor_trail_start_threshold = 0;
         cursor_trail_decay =  "0.04 0.08";
