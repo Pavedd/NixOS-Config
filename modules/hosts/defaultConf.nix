@@ -24,6 +24,7 @@ let
       self.nixosModules.pkgs
       self.nixosModules.nix-ld
       self.nixosModules.opentablet       
+      self.nixosModules.appimage
 
       self.nixosModules.noctalia
 

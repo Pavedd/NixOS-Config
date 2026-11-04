@@ -7,6 +7,7 @@
 
   flake.nixosConfigurations.astolfo = inputs.nixpkgs.lib.nixosSystem {
     modules = [
+      self.nixosModules.llama-cpp
       self.nixosModules.astolfo-hardware
       self.nixosModules.defaultConf
       self.nixosModules.astolfo
