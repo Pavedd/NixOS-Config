@@ -1,29 +1,32 @@
-{ pkgs, ... }:
+
+{ ... }:
 
 let
   wrapWithArgs =
-    { package
+    {
+      pkgs
+    , package
+    , name
     , executable ? package.meta.mainProgram
     , args ? []
     }:
 
-    pkgs.symlinkJoin {
-      name = "${package.pname or package.name}-wrapped";
-
-      paths = [ package ];
-
+    pkgs.runCommand "${package.pname or package.name}-${name}" {
       nativeBuildInputs = [ pkgs.makeWrapper ];
+    } ''
+      mkdir -p "$out/bin"
 
-      postBuild = ''
-        wrapProgram "$out/bin/${executable}" \
-          ${builtins.concatStringsSep " " (
-            map (arg: "--add-flag '${arg}'") args
-          )}
-      '';
-    };
+      makeWrapper \
+        "${package}/bin/${executable}" \
+        "$out/bin/${name}" \
+        ${builtins.concatStringsSep " " (
+          map (arg: "--add-flag '${arg}'") args
+        )}
+    '';
 in
 {
   flake = {
     inherit wrapWithArgs;
   };
 }
+

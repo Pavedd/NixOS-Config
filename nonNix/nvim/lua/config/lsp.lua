@@ -29,6 +29,7 @@ local servers = {
   kotlin_language_server = "kotlin-language-server", -- Kotlin
   tailwindcss = "tailwindcss-language-server", -- Tailwind CSS
   marksman = "marksman", -- Markdown
+  markdown_oxide = "markdown-oxide", -- Markdown
   svelte = "svelteserver", -- Svelte
   volar = "vue-language-server", -- Vue (Volar)
   rescriptls = "rescript-language-server", -- ReScript
