@@ -5,5 +5,12 @@
     environment.systemPackages = with pkgs; [
       appimage-run
     ];
+    programs.appimage.package = pkgs.appimage-run.override 
+    {
+      extraPkgs = pkgs: 
+        [
+        pkgs.fuse
+        ]; 
+    };
   };
 }
