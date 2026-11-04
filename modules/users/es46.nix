@@ -29,7 +29,7 @@
     imports = [
         self.homeModules.pkgs
         self.homeModules.git
-        self.homeModules.niri
+  #      self.homeModules.niri
   #      self.homeModules.hypridle
   #      self.homeModules.hyprlock
   #      self.homeModules.hyprpkgs

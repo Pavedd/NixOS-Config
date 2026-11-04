@@ -41,6 +41,7 @@
 
       # Text Editing
       texliveFull
+      python3Packages.pylatexenc
       zathura
       pango
 

@@ -1,51 +1,40 @@
-{
-  flake.homeModules.nvim = { config, pkgs, lib, ... }: 
-
-    let 
-      source = "/etc/nixos/nonNix/nvim";
-    target = "$HOME/.config/nvim";
-    in{ 
-
-#this makes a symlink to .config so nvim can see the conf
-      home.activation.createNvimSymlink = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        [ -L "${target}" ] || ln -s "${source}" "${target}"
-        '';
-
-
-      programs.neovim = {
-        enable = false;
-
-        extraPackages = with pkgs; [
+{ self, ... }:{
+  flake.homeModules.nvim = { pkgs, config, ... }: 
+    
+    let
+      my-nvim = self.wrapWithArgs {
+        pkgs = pkgs;
+        package = pkgs.neovim;
+        name = "nvim";
+        args = [
+          "-u"
+          "/etc/nixos/nonNix/nvim/init.lua"
+        ];
+      };
+    in
+    {
+      home.packages = [
+        my-nvim
 
 #extra pkgs
-          luajitPackages.luarocks_bootstrap
-            xclip
-            wl-clipboard
+          pkgs.luajitPackages.luarocks_bootstrap
+            pkgs.xclip
+            pkgs.wl-clipboard
 
 #the most important language servers
-            lua-language-server
-            nixd
-            clang-tools
-            pyright
-            markdown-oxide
-        ];
+            pkgs.lua-language-server
+            pkgs.nixd
+            pkgs.clang-tools
+            pkgs.pyright
+            pkgs.markdown-oxide
 
-        extraWrapperArgs = [
-          "--suffix"
-            "RUST_SRC_PATH"
-            ":"
-            "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}"
-        ];
-        defaultEditor = true;
-        viAlias = true;
-        vimAlias = true;
-        vimdiffAlias = true;
-      };
-
+      ];
       home.sessionVariables = {
         EDITOR = "nvim";
       };
 
-    };  
-  }
 
+    };
+
+
+  }
