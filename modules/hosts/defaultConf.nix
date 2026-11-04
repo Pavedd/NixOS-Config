@@ -25,7 +25,7 @@ let
       self.nixosModules.nix-ld
       self.nixosModules.opentablet       
 
-      #self.nixosModules.noctalia
+      self.nixosModules.noctalia
 
       self.nixosModules.es46
   ];
