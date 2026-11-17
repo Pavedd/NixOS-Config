@@ -14,7 +14,7 @@
     };
     hardware.graphics = {
       enable = true;
-      package = pkgs.unstable.mesa;
+      package = pkgs.mesa;
       extraPackages = with pkgs; [
         mesa.opencl # Enables Rusticl (OpenCL) support
       ];
