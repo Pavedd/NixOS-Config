@@ -8,7 +8,7 @@
     programs.gamemode.enable = true;
 
 # enviroment.systemPackages = with pkgs; [
-#   protonup
+#   unstable.amethyst-mod-manager
 # ];
 #
 # enviroment.sessionVariables = {
