@@ -7,9 +7,9 @@
     };
     programs.gamemode.enable = true;
 
-# enviroment.systemPackages = with pkgs; [
-#   unstable.amethyst-mod-manager
-# ];
+ environment.systemPackages = with pkgs; [
+   unstable.amethyst-mod-manager
+ ];
 #
 # enviroment.sessionVariables = {
 #

@@ -16,8 +16,10 @@
 #      self.nixosModules.ollama
       self.nixosModules.docker
       self.nixosModules.vr
+      self.nixosModules.flatpack
       inputs.stylix.nixosModules.stylix
       inputs.milk-grub-theme.nixosModule
+      inputs.nix-flatpak.nixosModules.nix-flatpak
     ];
   };
 

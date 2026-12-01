@@ -4,3 +4,10 @@ output "eDP-1" {
     transform "normal"
     position x=0 y=0
 }
+
+output "DP-2" {
+    mode "1280x1024@75.0"
+    scale 1
+    transform "normal"
+    position x=0 y=0
+}
