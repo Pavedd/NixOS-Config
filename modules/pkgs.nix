@@ -26,7 +26,7 @@
       auto-cpufreq
       lightdm
       mesa
-      pgadmin4-desktopmode
+      #pgadmin4-desktopmode
 
       # System Monitoring
       btop

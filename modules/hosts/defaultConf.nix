@@ -3,17 +3,7 @@
     self,
     ...
 }: { flake.nixosModules.defaultConf = { config, pkgs, ... }: 
-let
-      my-niri = self.wrapWithArgs {
-        pkgs = pkgs;
-        package = pkgs.unstable.niri;
-        name = "niri";
-        args = [
-          "--config"
-          "/etc/nixos/nonNix/niri/config.kdl"
-        ];
-      };
-    in
+
 {
 
   imports = [
@@ -25,6 +15,7 @@ let
       self.nixosModules.nix-ld
       self.nixosModules.opentablet       
       self.nixosModules.appimage
+      self.nixosModules.niri
 
       self.nixosModules.noctalia
 
@@ -40,12 +31,6 @@ let
     grub.enable = false;
     fish.enable = false;
   };
-
-    
-  programs.niri = {
-    enable = true;
-    package = my-niri;
-  }; 
 
   qt.enable = true;
 
