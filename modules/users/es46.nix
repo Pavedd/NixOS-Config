@@ -4,6 +4,7 @@
     pkgs,
     ...
   }: {
+    programs.fish.enable = true;
     users.users = {
       es46 = {
         isNormalUser = true;

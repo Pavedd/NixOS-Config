@@ -1,5 +1,5 @@
 {
- flake.nixosModules.base = { config, pkgs, ... }: {
+ flake.nixosModules.bootLoader = { config, pkgs, ... }: {
     boot.loader.systemd-boot.enable = false;
     boot.loader.grub = {
       enable = true;

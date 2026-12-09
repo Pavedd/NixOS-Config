@@ -13,11 +13,10 @@
 
         self.nixosModules.llama-cpp
         self.nixosModules.astolfo-hardware
-        self.nixosModules.defaultConf
+        self.nixosModules.sharedInputs
         self.nixosModules.astolfo
         self.nixosModules.amd
         self.nixosModules.rocm
-        # self.nixosModules.ollama
         self.nixosModules.docker
         self.nixosModules.vr
         self.nixosModules.flatpack
@@ -35,7 +34,6 @@
   }: {
     imports = [
       self.nixosModules.steam
-      # self.nixosModules.vr
     ];
 
     networking.hostName = "astolfo";

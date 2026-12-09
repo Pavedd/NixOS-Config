@@ -9,12 +9,9 @@
 
  environment.systemPackages = with pkgs; [
    unstable.amethyst-mod-manager
+   unstable.protonplus
+   heroic
  ];
-#
-# enviroment.sessionVariables = {
-#
-#
-# };
 
   };
 }

@@ -19,7 +19,7 @@ start = [ "workspaces", "media", "volume", "audio_visualizer" ]
     enabled = false
 
     [[bar.default.capsule_group]]
-    fill = "surface_variant"
+    fill = "surface_container"
     id = "g1"
     members = [ "ram", "sysmon", "cpu" ]
     opacity = 0.5
@@ -74,7 +74,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         input_opacity = 1.0
@@ -91,7 +91,7 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         input_opacity = 1.0
@@ -121,9 +121,6 @@ mode = "dark"
 source = "wallpaper"
 wallpaper_scheme = "dysfunctional"
 
-    [theme.templates]
-    community_ids = [ "obsidian" ]
-
 [wallpaper]
 directory = "/etc/nixos/nonNix/wallpapers"
 
@@ -148,7 +145,7 @@ icon_color = "secondary"
 
 [widget.cpu]
 color = "primary"
-show_label = false
+show_value = false
 
 [widget.network]
 show_label = false
@@ -161,8 +158,8 @@ color = "primary"
 
 [widget.sysmon]
 color = "primary"
-display = "text"
-show_label = false
+visualization = "gauge"
+show_value = false
 stat = "cpu_temp"
 
 [widget.tray]

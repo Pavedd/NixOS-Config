@@ -14,11 +14,9 @@
       modules = [
         { nixpkgs.pkgs = pkgs; }
         self.nixosModules.twinkpad-hardware
-        self.nixosModules.defaultConf
+        self.nixosModules.sharedInputs
         self.nixosModules.twinkpad
         self.nixosModules.amd
-        self.nixosModules.nginx
-        self.nixosModules.tmux
         inputs.stylix.nixosModules.stylix
         inputs.milk-grub-theme.nixosModule
       ];

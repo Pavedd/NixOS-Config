@@ -75,8 +75,6 @@
 
       # Communication
       unstable.discord
-      protonup-qt
-      unstable.protonplus
 
       # System Libraries
       libinput
@@ -86,13 +84,11 @@
 
       # Desktop Environment & GUI
       xdg-desktop-portal
-      xdg-desktop-portal-hyprland
       unstable.xwayland-satellite
       imagemagick
 
       # Gaming
       heroic
-      protonup-qt
     ];
   };
 }

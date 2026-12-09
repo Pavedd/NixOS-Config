@@ -1,20 +1,8 @@
 { self, ... }:{
   flake.homeModules.nvim = { pkgs, config, ... }: 
-    
-    let
-      my-nvim = self.wrapWithArgs {
-        pkgs = pkgs;
-        package = pkgs.neovim;
-        name = "nvim";
-        args = [
-          "-u"
-          "/etc/nixos/nonNix/nvim/init.lua"
-        ];
-      };
-    in
-    {
+   {
       home.packages = [
-        my-nvim
+        pkgs.neovim
 
 #extra pkgs
           pkgs.luajitPackages.luarocks_bootstrap
@@ -31,6 +19,9 @@
       ];
       home.sessionVariables = {
         EDITOR = "nvim";
+      };
+      home.shellAliases = {
+        nvim = "nvim -u /etc/nixos/nonNix/nvim/init.lua";
       };
 
 

@@ -21,46 +21,27 @@
     ...
   }: {
     imports = [
+      self.homeModules.environment
+      self.homeModules.desktopEnv
+
       self.homeModules.pkgs
       self.homeModules.git
-      self.homeModules.kitty
-      self.homeModules.noctalia
-      self.homeModules.gtk
+      self.homeModules.fish
 
-      self.homeModules.stylix
+      self.homeModules.tmux
       self.homeModules.nvim
       self.homeModules.lazygit
       self.homeModules.starship
-      self.homeModules.obsidian
-      self.homeModules.vscode
 
       self.homeModules.mpd
       self.homeModules.opencode
     ];
 
-    stylix.targets = {
-      font-packages.enable = true;
-      fontconfig.enable = true;
-      gtk.enable = true;
-      qt.enable = true;
-    };
-
-    obsidian.sync.enable = true;
 
     home = {
       username = "es46";
       homeDirectory = "/home/es46";
     };
-
-    home.sessionVariables = {
-      WLR_DRM_DEVICES = "/dev/dri/card1";
-      CARGO_MOMMYS_LITTLE = "boy/princess/pet";
-      CARGO_MOMMYS_MOODS = "chill/thirsty";
-      MOZ_ENABLE_WAYLAND = 1;
-      DIRENV_WARN_TIMEOUT = "500";
-    };
-
-    fonts.fontconfig.enable = true;
 
     programs.home-manager.enable = true;
 
