@@ -24,6 +24,7 @@
 
 
   stylix.targets = {
+    font-packages.enable = true;
     fontconfig.enable = true;
     gnome.enable = true; 
     gtk.enable = true;
@@ -34,17 +35,7 @@
 
   qt.enable = true;
 
-  # nixpkgs = {
-  #   overlays = [ 
-  #     self.overlays.unstable 
-  #     inputs.fenix.overlays.default
-  #   ];
-  #   config = {
-  #     allowUnfree = true;
-  #   };
-  # };
-  #
-  nix = {
+ nix = {
     settings = {
       experimental-features = "nix-command flakes";
       nix-path = config.nix.nixPath;

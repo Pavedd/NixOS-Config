@@ -23,22 +23,14 @@
     imports = [
       self.homeModules.pkgs
       self.homeModules.git
-      # self.homeModules.niri
-      # self.homeModules.hypridle
-      # self.homeModules.hyprlock
-      # self.homeModules.hyprpkgs
       self.homeModules.kitty
-      # self.homeModules.fuzzel
-      # self.homeModules.swaync
       self.homeModules.noctalia
-      # self.homeModules.waybar
       self.homeModules.gtk
 
       self.homeModules.stylix
       self.homeModules.nvim
       self.homeModules.lazygit
       self.homeModules.starship
-      # self.homeModules.tmux
       self.homeModules.obsidian
       self.homeModules.vscode
 
@@ -47,6 +39,7 @@
     ];
 
     stylix.targets = {
+      font-packages.enable = true;
       fontconfig.enable = true;
       gtk.enable = true;
       qt.enable = true;
