@@ -87,8 +87,6 @@
       unstable.xwayland-satellite
       imagemagick
 
-      # Gaming
-      heroic
     ];
   };
 }
