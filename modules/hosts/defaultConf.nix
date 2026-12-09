@@ -22,9 +22,9 @@
       self.nixosModules.es46
   ];
 
-  networking.hostName = self.host; 
 
   stylix.targets = {
+    fontconfig.enable = true;
     gnome.enable = true; 
     gtk.enable = true;
     qt.enable = true;
@@ -34,17 +34,16 @@
 
   qt.enable = true;
 
-  nixpkgs = {
-    overlays = [ 
-      self.overlays.unstable 
-      inputs.en.overlays.default
-      inputs.fenix.overlays.default
-    ];
-    config = {
-      allowUnfree = true;
-    };
-  };
-
+  # nixpkgs = {
+  #   overlays = [ 
+  #     self.overlays.unstable 
+  #     inputs.fenix.overlays.default
+  #   ];
+  #   config = {
+  #     allowUnfree = true;
+  #   };
+  # };
+  #
   nix = {
     settings = {
       experimental-features = "nix-command flakes";

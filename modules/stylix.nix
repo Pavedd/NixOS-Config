@@ -5,7 +5,7 @@ let
   stylixModule = { pkgs, ... }: {
     stylix = {
       enable = true;
-      autoEnable = true;
+      autoEnable = false;
       base16Scheme = self.themeNoHash;
       fonts = {
         emoji = {

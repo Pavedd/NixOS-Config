@@ -1,6 +1,5 @@
 {...}: 
  let
- host = (import ./_host.nix).host;
  theme = (import ./_theme.nix).theme;
  stripHash = str:
     if builtins.substring 0 1 str == "#"
@@ -10,6 +9,6 @@
   themeNoHash = builtins.mapAttrs (_: v: stripHash v) theme;
 in {
   flake = {
-    inherit theme themeNoHash host;
+    inherit theme themeNoHash;
   };
 }

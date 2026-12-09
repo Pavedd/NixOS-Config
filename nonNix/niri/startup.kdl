@@ -10,6 +10,8 @@ spawn-at-startup "sudo auto-cpufreq --daemon"
 environment {
     XCURSOR_THEME "Catppuccin-Mocha-Dark"
     XCURSOR_SIZE "24"
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
 }
 
 screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d-%H-%M-%S.png"

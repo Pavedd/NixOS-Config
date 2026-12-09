@@ -22,6 +22,7 @@
       shellAliases = {
         cd = "z";
         ls = "eza"; 
+        niric = "exec niri-session --config /etc/nixos/nonNix/niri/config.kdl";
       };
     };
 
